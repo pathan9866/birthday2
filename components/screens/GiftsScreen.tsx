@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Card3DTilt from '../UI/Card3DTilt';
 import FloatingGiftBox3D from '../3d/FloatingGiftBox3D';
+import DoraemonIntroOverlay from '../UI/DoraemonIntroOverlay';
 import { Images, Cake, FolderHeart, MailOpen, Sparkles } from 'lucide-react';
 
 interface GiftsScreenProps {
@@ -52,6 +53,9 @@ const GIFTS = [
 export default function GiftsScreen({ onSelectGift }: GiftsScreenProps) {
   return (
     <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12">
+      {/* Temporary Non-Destructive Birthday Doraemon Overlay */}
+      <DoraemonIntroOverlay />
+
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}

@@ -7,13 +7,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 // Dynamic SSR-safe imports for R3F and screen components
 const BackgroundParticles = dynamic(() => import('../components/3d/BackgroundParticles'), { ssr: false });
 const LockScreen = dynamic(() => import('../components/screens/LockScreen'), { ssr: false });
+const BirthdayIntroScreen = dynamic(() => import('../components/cinematic/BirthdayIntroScreen'), { ssr: false });
+const TreeSceneScreen = dynamic(() => import('../components/cinematic/TreeSceneScreen'), { ssr: false });
 const GiftsScreen = dynamic(() => import('../components/screens/GiftsScreen'), { ssr: false });
 const PhotoGalleryScreen = dynamic(() => import('../components/screens/PhotoGalleryScreen'), { ssr: false });
 const CakeScreen = dynamic(() => import('../components/screens/CakeScreen'), { ssr: false });
 const MemoriesScreen = dynamic(() => import('../components/screens/MemoriesScreen'), { ssr: false });
 const LetterScreen = dynamic(() => import('../components/screens/LetterScreen'), { ssr: false });
 
-type ScreenType = 'lock' | 'gifts' | 'gallery' | 'cake' | 'memories' | 'letter';
+type ScreenType = 'lock' | 'cinematic' | 'tree' | 'gifts' | 'gallery' | 'cake' | 'memories' | 'letter';
 
 export default function Home() {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('lock');
@@ -21,15 +23,11 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
-    const savedState = localStorage.getItem('birthday_unlocked_session');
-    if (savedState === 'true') {
-      setCurrentScreen('gifts');
-    }
+    // Always start on lock screen for every session visit
   }, []);
 
   const handleUnlock = () => {
-    localStorage.setItem('birthday_unlocked_session', 'true');
-    setCurrentScreen('gifts');
+    setCurrentScreen('cinematic');
   };
 
   const handleSelectGift = (screen: 'gallery' | 'cake' | 'memories' | 'letter') => {
@@ -58,6 +56,30 @@ export default function Home() {
             transition={{ duration: 0.4 }}
           >
             <LockScreen onUnlock={handleUnlock} />
+          </motion.div>
+        )}
+
+        {currentScreen === 'cinematic' && (
+          <motion.div
+            key="cinematic"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <BirthdayIntroScreen onRoseClick={() => setCurrentScreen('tree')} />
+          </motion.div>
+        )}
+
+        {currentScreen === 'tree' && (
+          <motion.div
+            key="tree"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <TreeSceneScreen onComplete={() => setCurrentScreen('gifts')} />
           </motion.div>
         )}
 

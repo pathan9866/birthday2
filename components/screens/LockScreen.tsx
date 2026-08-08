@@ -69,7 +69,7 @@ export default function LockScreen({ onUnlock }: LockScreenProps) {
 
         <h1 className="text-2xl font-bold font-rounded text-[#fffdfa] mb-1">Enter Passcode</h1>
         <p className="text-xs text-[#f9a8d4]/80 mb-8 font-sans">
-          Hint: A special date in September (0908) ❤️
+          Hint: A special date in August (0908) ❤️
         </p>
 
         {/* Passcode Boxes (4 Boxes) */}
